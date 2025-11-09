@@ -1,0 +1,51 @@
+my_virtual_hardware/
+│
+├── Cargo.toml                  # Configuración del proyecto (dependencias, metadatos)
+├── Cargo.lock                  # Bloqueo de dependencias (auto generado)
+│
+├── src/
+│   ├── main.rs                 # Punto de entrada de la aplicación
+│   │
+│   ├── core/                   # Núcleo lógico de simulación (procesamiento binario)
+│   │   ├── mod.rs
+│   │   ├── bit.rs              # Representación de bits, estados 0/1
+│   │   ├── transistor.rs       # Lógica de accionadores físicos simulados
+│   │   ├── processor.rs        # Procesador virtual (acciones sobre bits)
+│   │   └── memory.rs           # Estructura del campo de visión (memoria)
+│   │
+│   ├── virtual_hw/             # Capa de hardware virtual (simulación abstracta)
+│   │   ├── mod.rs
+│   │   ├── node.rs             # Nodo o unidad lógica dentro del hardware virtual
+│   │   ├── network.rs          # Red de conexiones entre nodos (malla infinita)
+│   │   └── evolution.rs        # Creación y replicación de procesadores virtuales
+│   │
+│   ├── interface/              # Interacción con el exterior
+│   │   ├── mod.rs
+│   │   ├── cli.rs              # Interfaz por línea de comandos (opcional)
+│   │   ├── api.rs              # API REST o IPC si la app comunica con otros procesos
+│   │   └── ui.rs               # Interfaz gráfica o visualización (si existe)
+│   │
+│   ├── utils/                  # Funciones auxiliares
+│   │   ├── mod.rs
+│   │   ├── math.rs             # Operaciones numéricas o simbólicas
+│   │   └── logger.rs           # Sistema de logs / depuración
+│   │
+│   └── config.rs               # Configuración general de la app
+│
+├── tests/                      # Pruebas de integración
+│   ├── core_tests.rs
+│   ├── virtual_hw_tests.rs
+│   └── performance_tests.rs
+│
+├── benches/                    # Benchmarks (pruebas de rendimiento)
+│   └── simulation_bench.rs
+│
+├── examples/                   # Ejemplos de uso (ejecutables simples)
+│   ├── simulate_grid.rs
+│   ├── generate_virtual_cpu.rs
+│   └── fractal_logic.rs
+│
+└── docs/                       # Documentación técnica
+    ├── architecture.md
+    ├── virtual_hardware.md
+    └── roadmap.md
